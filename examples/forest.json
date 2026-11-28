@@ -1,0 +1,155 @@
+{
+ "title": "Clairiere",
+ "size": [
+  36,
+  26
+ ],
+ "ppc": 64,
+ "background": "Hk3gdwPN/forestfloor-texture-mossy-floor-green-1",
+ "terrain": [
+  {
+   "texture": "NWslhRg9/grass-texture",
+   "shape": {
+    "ellipse": [
+     18,
+     13,
+     9,
+     6
+    ]
+   },
+   "feather": 1.2,
+   "roughness": 1.5,
+   "seed": 3
+  },
+  {
+   "texture": "NWslhRg9/dirt-texture",
+   "shape": {
+    "polygon": [
+     [
+      0,
+      14
+     ],
+     [
+      10,
+      16
+     ],
+     [
+      18,
+      13
+     ],
+     [
+      27,
+      15
+     ],
+     [
+      36,
+      12
+     ],
+     [
+      36,
+      15
+     ],
+     [
+      27,
+      18
+     ],
+     [
+      18,
+      16
+     ],
+     [
+      10,
+      19
+     ],
+     [
+      0,
+      17
+     ]
+    ],
+    "smooth": true
+   },
+   "feather": 0.5,
+   "roughness": 0.8,
+   "seed": 5
+  }
+ ],
+ "scatter": [
+  {
+   "in": {
+    "rect": [
+     0,
+     0,
+     36,
+     26
+    ],
+    "subtract": [
+     {
+      "ellipse": [
+       18,
+       13,
+       10,
+       6.5
+      ]
+     },
+     {
+      "rect": [
+       0,
+       11,
+       36,
+       9
+      ]
+     }
+    ]
+   },
+   "objects": [
+    "nmDBW79R/tree-leafy-sparse-a",
+    "nmDBW79R/tree-leafy-sparse-b",
+    "nmDBW79R/tree-pine-full"
+   ],
+   "density": 0.03,
+   "min_dist": 3.2,
+   "scale": [
+    1.0,
+    1.5
+   ],
+   "seed": 11,
+   "z": 1,
+   "color": [
+    "#3f6b2e",
+    "#4d7a35",
+    "#5f8a3a",
+    "#35602c"
+   ]
+  },
+  {
+   "in": {
+    "ellipse": [
+     18,
+     13,
+     8,
+     5
+    ]
+   },
+   "objects": [
+    "nmDBW79R/bush-a",
+    "nmDBW79R/bush-c"
+   ],
+   "count": 7,
+   "min_dist": 2,
+   "scale": [
+    0.6,
+    0.9
+   ],
+   "seed": 2,
+   "color": [
+    "#6a9a42",
+    "#4f8238"
+   ]
+  }
+ ],
+ "lighting": {
+  "ambient": "#ffffff",
+  "ambient_intensity": 0.95,
+  "sources": []
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Taverne",
+  "size": [30, 22],
+  "ppc": 64,
+  "background": "NWslhRg9/grass-texture",
+  "materials": [],
+  "rooms": [
+    {"id": "hall", "shape": {"rect": [5, 4, 20, 13]}, "floor": "RalZbcAy/wooden-floor", "wall": "9W2IDmtu/walls/interior-wall-wood-a-wall"}
+  ],
+  "portals": [
+    {"room": "hall", "side": "south", "pos": 15, "kind": "door"},
+    {"room": "hall", "side": "north", "pos": 9, "kind": "window"}
+  ],
+  "objects": [
+    {"object": "table", "x": 12, "y": 9},
+    {"object": "chair", "x": 11, "y": 8}
+  ],
+  "lighting": {"ambient": "#c8d0ff", "ambient_intensity": 0.8, "sources": [{"x": 15, "y": 10, "radius": 7, "color": "#ffc070", "intensity": 0.5}]}
+}

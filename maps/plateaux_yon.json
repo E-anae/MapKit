@@ -1,0 +1,2177 @@
+{
+ "title": "Plateaux de Yon",
+ "size": [
+  48,
+  34
+ ],
+ "ppc": 70,
+ "terrain": [
+  {
+   "texture": "WFWMFRDX/grass-desaturated-01-a",
+   "shape": "full",
+   "tint": "#454d2c",
+   "tint_strength": 0.55,
+   "seed": 1
+  },
+  {
+   "texture": "WFWMFRDX/grass-01-a",
+   "shape": "full",
+   "seed": 2,
+   "opacity": 0.8,
+   "tint": "#4a5a2c",
+   "tint_strength": 0.55,
+   "mottle": {
+    "grain": 4.0,
+    "cover": 0.5,
+    "soft": 0.7
+   }
+  },
+  {
+   "texture": "WFWMFRDX/grass-long-01-a",
+   "shape": "full",
+   "seed": 3,
+   "opacity": 0.6,
+   "mottle": {
+    "grain": 2.6,
+    "cover": 0.3,
+    "soft": 0.6
+   },
+   "tint": "#46522a",
+   "tint_strength": 0.5
+  },
+  {
+   "texture": "WFWMFRDX/dirt-01-a",
+   "shape": "full",
+   "seed": 4,
+   "opacity": 0.6,
+   "tint": "#3e3a2c",
+   "tint_strength": 0.5,
+   "mottle": {
+    "grain": 2.2,
+    "cover": 0.28,
+    "soft": 0.4
+   }
+  },
+  {
+   "texture": "WFWMFRDX/environmental-overlay-tiny-flowers-01-a",
+   "shape": "full",
+   "seed": 6,
+   "opacity": 0.9,
+   "mottle": {
+    "grain": 3.0,
+    "cover": 0.5,
+    "soft": 0.6
+   }
+  },
+  {
+   "texture": "WFWMFRDX/stone-base-texture-01-a",
+   "shape": {
+    "polygon": [
+     [
+      -1,
+      -1
+     ],
+     [
+      19.5,
+      -1
+     ],
+     [
+      19.0,
+      2.5
+     ],
+     [
+      17.2,
+      6.0
+     ],
+     [
+      14.0,
+      8.0
+     ],
+     [
+      11.0,
+      9.6
+     ],
+     [
+      8.6,
+      13.0
+     ],
+     [
+      6.0,
+      14.8
+     ],
+     [
+      2.0,
+      14.4
+     ],
+     [
+      -1,
+      14.8
+     ]
+    ],
+    "smooth": true
+   },
+   "feather": 0.4,
+   "roughness": 1.8,
+   "grain": 2.0,
+   "seed": 7,
+   "tint": "#86847c",
+   "tint_strength": 0.5
+  },
+  {
+   "texture": "WFWMFRDX/cracked-stone-01-a",
+   "shape": {
+    "polygon": [
+     [
+      -1,
+      -1
+     ],
+     [
+      19.5,
+      -1
+     ],
+     [
+      19.0,
+      2.5
+     ],
+     [
+      17.2,
+      6.0
+     ],
+     [
+      14.0,
+      8.0
+     ],
+     [
+      11.0,
+      9.6
+     ],
+     [
+      8.6,
+      13.0
+     ],
+     [
+      6.0,
+      14.8
+     ],
+     [
+      2.0,
+      14.4
+     ],
+     [
+      -1,
+      14.8
+     ]
+    ],
+    "smooth": true
+   },
+   "feather": 0.4,
+   "roughness": 1.8,
+   "grain": 2.0,
+   "seed": 7,
+   "opacity": 0.5,
+   "tint": "#45443e",
+   "tint_strength": 0.55
+  },
+  {
+   "texture": "WFWMFRDX/dirt-01-a",
+   "shape": {
+    "line": [
+     [
+      -1,
+      19.4
+     ],
+     [
+      4,
+      18.4
+     ],
+     [
+      8,
+      19.0
+     ],
+     [
+      13,
+      20.4
+     ],
+     [
+      18,
+      20.8
+     ],
+     [
+      22,
+      20.6
+     ],
+     [
+      26,
+      19.0
+     ],
+     [
+      30,
+      17.4
+     ],
+     [
+      35,
+      17.0
+     ],
+     [
+      40,
+      16.8
+     ],
+     [
+      44,
+      17.6
+     ],
+     [
+      49,
+      18.8
+     ]
+    ],
+    "width": 2.2
+   },
+   "feather": 0.2,
+   "roughness": 0.6,
+   "grain": 0.8,
+   "seed": 9,
+   "tint": "#8a6a45",
+   "tint_strength": 0.4,
+   "edge": {
+    "color": "#2e2414",
+    "width": 0.3,
+    "opacity": 0.3
+   }
+  },
+  {
+   "texture": "WFWMFRDX/dirt-01-a",
+   "shape": {
+    "circle": [
+     37.0,
+     8.0,
+     4.800000000000001
+    ]
+   },
+   "feather": 0.3,
+   "roughness": 0.9,
+   "grain": 1.0,
+   "seed": 10,
+   "tint": "#8a7048",
+   "tint_strength": 0.45
+  },
+  {
+   "texture": "WFWMFRDX/water-01-a",
+   "shape": {
+    "union": [
+     {
+      "ellipse": [
+       20.0,
+       13.5,
+       1.0,
+       0.55
+      ]
+     },
+     {
+      "ellipse": [
+       6.0,
+       23.0,
+       1.0,
+       0.6
+      ]
+     },
+     {
+      "ellipse": [
+       26.0,
+       26.5,
+       1.4,
+       0.8
+      ],
+      "rotate": 10
+     },
+     {
+      "ellipse": [
+       40.0,
+       26.0,
+       1.9,
+       1.0
+      ],
+      "rotate": -5
+     }
+    ]
+   },
+   "feather": 0.15,
+   "roughness": 0.4,
+   "grain": 0.6,
+   "seed": 11,
+   "tint": "#566676",
+   "tint_strength": 0.75,
+   "edge": {
+    "color": "#26323a",
+    "width": 0.3,
+    "opacity": 0.5
+   }
+  }
+ ],
+ "rooms": [
+  {
+   "id": "ruine",
+   "shape": {
+    "circle": [
+     37.0,
+     8.0,
+     3.2
+    ]
+   },
+   "floor": "dd0MabYE/texture-neutral-stone-6x6-neutral",
+   "floor_scale": 0.8,
+   "tint": "#7a7876",
+   "tint_strength": 0.5,
+   "depth": 0.3
+  }
+ ],
+ "objects": [
+  {
+   "object": "WFWMFRDX/sharp-boulder-02-a",
+   "x": 40.33,
+   "y": 8.32,
+   "w": 1.0169654103180426,
+   "rot": 43,
+   "tint": "#6e706a",
+   "tint_strength": 0.6
+  },
+  {
+   "object": "WFWMFRDX/moss-cluster-01-a",
+   "x": 40.33,
+   "y": 8.32,
+   "w": 0.6,
+   "z": 1,
+   "rot": 342,
+   "tint": "#4f6a30",
+   "tint_strength": 0.5
+  },
+  {
+   "object": "WFWMFRDX/sharp-stone-01-a",
+   "x": 39.77,
+   "y": 9.89,
+   "w": 1.1817832497035388,
+   "rot": 310,
+   "tint": "#7a7a76",
+   "tint_strength": 0.6
+  },
+  {
+   "object": "WFWMFRDX/moss-cluster-03-a",
+   "x": 39.77,
+   "y": 9.89,
+   "w": 0.6,
+   "z": 1,
+   "rot": 348,
+   "tint": "#4f6a30",
+   "tint_strength": 0.5
+  },
+  {
+   "object": "WFWMFRDX/sharp-stone-02-a",
+   "x": 38.88,
+   "y": 10.77,
+   "w": 1.191541401431408,
+   "rot": 260,
+   "tint": "#6e706a",
+   "tint_strength": 0.6
+  },
+  {
+   "object": "WFWMFRDX/moss-cluster-03-a",
+   "x": 38.88,
+   "y": 10.77,
+   "w": 0.6,
+   "z": 1,
+   "rot": 227,
+   "tint": "#4f6a30",
+   "tint_strength": 0.5
+  },
+  {
+   "object": "WFWMFRDX/sharp-rock-01-a",
+   "x": 37.0,
+   "y": 11.35,
+   "w": 1.2613098905103912,
+   "rot": 186,
+   "tint": "#6e706a",
+   "tint_strength": 0.6
+  },
+  {
+   "object": "WFWMFRDX/moss-cluster-02-a",
+   "x": 37.0,
+   "y": 11.35,
+   "w": 0.6,
+   "z": 1,
+   "rot": 194,
+   "tint": "#4f6a30",
+   "tint_strength": 0.5
+  },
+  {
+   "object": "WFWMFRDX/sharp-stone-03-a",
+   "x": 35.37,
+   "y": 10.93,
+   "w": 1.0493465272199594,
+   "rot": 90,
+   "tint": "#7a7a76",
+   "tint_strength": 0.6
+  },
+  {
+   "object": "WFWMFRDX/moss-cluster-01-a",
+   "x": 35.37,
+   "y": 10.93,
+   "w": 0.6,
+   "z": 1,
+   "rot": 12,
+   "tint": "#4f6a30",
+   "tint_strength": 0.5
+  },
+  {
+   "object": "WFWMFRDX/sharp-rock-02-a",
+   "x": 34.22,
+   "y": 9.87,
+   "w": 1.04100921789594,
+   "rot": 261,
+   "tint": "#6e706a",
+   "tint_strength": 0.6
+  },
+  {
+   "object": "WFWMFRDX/moss-cluster-03-a",
+   "x": 34.22,
+   "y": 9.87,
+   "w": 0.6,
+   "z": 1,
+   "rot": 345,
+   "tint": "#4f6a30",
+   "tint_strength": 0.5
+  },
+  {
+   "object": "WFWMFRDX/sharp-stone-02-a",
+   "x": 33.65,
+   "y": 7.96,
+   "w": 1.239027976426492,
+   "rot": 268,
+   "tint": "#6e706a",
+   "tint_strength": 0.6
+  },
+  {
+   "object": "WFWMFRDX/moss-cluster-03-a",
+   "x": 33.65,
+   "y": 7.96,
+   "w": 0.6,
+   "z": 1,
+   "rot": 181,
+   "tint": "#4f6a30",
+   "tint_strength": 0.5
+  },
+  {
+   "object": "WFWMFRDX/sharp-boulder-02-a",
+   "x": 34.05,
+   "y": 6.41,
+   "w": 1.2885702813694677,
+   "rot": 82,
+   "tint": "#6e706a",
+   "tint_strength": 0.6
+  },
+  {
+   "object": "WFWMFRDX/moss-cluster-03-a",
+   "x": 34.05,
+   "y": 6.41,
+   "w": 0.6,
+   "z": 1,
+   "rot": 236,
+   "tint": "#4f6a30",
+   "tint_strength": 0.5
+  },
+  {
+   "object": "WFWMFRDX/sharp-rock-02-a",
+   "x": 35.42,
+   "y": 5.05,
+   "w": 1.1470041765550574,
+   "rot": 255,
+   "tint": "#85847e",
+   "tint_strength": 0.6
+  },
+  {
+   "object": "WFWMFRDX/moss-cluster-03-a",
+   "x": 35.42,
+   "y": 5.05,
+   "w": 0.6,
+   "z": 1,
+   "rot": 181,
+   "tint": "#4f6a30",
+   "tint_strength": 0.5
+  },
+  {
+   "object": "WFWMFRDX/sharp-stone-02-a",
+   "x": 37.11,
+   "y": 4.65,
+   "w": 1.2699101766269878,
+   "rot": 236,
+   "tint": "#6e706a",
+   "tint_strength": 0.6
+  },
+  {
+   "object": "WFWMFRDX/moss-cluster-03-a",
+   "x": 37.11,
+   "y": 4.65,
+   "w": 0.6,
+   "z": 1,
+   "rot": 285,
+   "tint": "#4f6a30",
+   "tint_strength": 0.5
+  },
+  {
+   "object": "WFWMFRDX/sharp-stone-02-a",
+   "x": 38.81,
+   "y": 5.18,
+   "w": 1.1976655905436226,
+   "rot": 166,
+   "tint": "#85847e",
+   "tint_strength": 0.6
+  },
+  {
+   "object": "WFWMFRDX/moss-cluster-01-a",
+   "x": 38.81,
+   "y": 5.18,
+   "w": 0.6,
+   "z": 1,
+   "rot": 315,
+   "tint": "#4f6a30",
+   "tint_strength": 0.5
+  },
+  {
+   "object": "WFWMFRDX/sharp-stone-02-a",
+   "x": 39.82,
+   "y": 6.19,
+   "w": 1.0928689374848382,
+   "rot": 258,
+   "tint": "#85847e",
+   "tint_strength": 0.6
+  },
+  {
+   "object": "WFWMFRDX/moss-cluster-03-a",
+   "x": 39.82,
+   "y": 6.19,
+   "w": 0.6,
+   "z": 1,
+   "rot": 259,
+   "tint": "#4f6a30",
+   "tint_strength": 0.5
+  },
+  {
+   "object": "WFWMFRDX/urn-large-02-a",
+   "x": 31.5,
+   "y": 4.0,
+   "w": 1.9,
+   "rot": 40,
+   "tint": "#9a6a60",
+   "tint_strength": 0.7,
+   "fixed": true
+  },
+  {
+   "object": "bQX68SIx/animal-bees-1",
+   "x": 32.0,
+   "y": 3.5,
+   "w": 0.9,
+   "z": 2,
+   "fixed": true,
+   "shadow": false
+  },
+  {
+   "object": "WFWMFRDX/urn-large-02-a",
+   "x": 32.6,
+   "y": 12.0,
+   "w": 1.9,
+   "rot": 110,
+   "tint": "#9a6a60",
+   "tint_strength": 0.7,
+   "fixed": true
+  },
+  {
+   "object": "bQX68SIx/animal-bees-2",
+   "x": 33.1,
+   "y": 11.5,
+   "w": 0.9,
+   "z": 2,
+   "fixed": true,
+   "shadow": false
+  },
+  {
+   "object": "WFWMFRDX/urn-large-02-a",
+   "x": 42.5,
+   "y": 12.5,
+   "w": 1.9,
+   "rot": 180,
+   "tint": "#9a6a60",
+   "tint_strength": 0.7,
+   "fixed": true
+  },
+  {
+   "object": "bQX68SIx/animal-bees-1",
+   "x": 43.0,
+   "y": 12.0,
+   "w": 0.9,
+   "z": 2,
+   "fixed": true,
+   "shadow": false
+  },
+  {
+   "object": "LHSXqd1D/tree-stump",
+   "x": 44.6,
+   "y": 5.6,
+   "w": 3.0,
+   "tint": "#b08a3a",
+   "tint_strength": 0.55
+  }
+ ],
+ "scatter": [
+  {
+   "in": {
+    "polygon": [
+     [
+      -1,
+      -1
+     ],
+     [
+      19.5,
+      -1
+     ],
+     [
+      19.0,
+      2.5
+     ],
+     [
+      17.2,
+      6.0
+     ],
+     [
+      14.0,
+      8.0
+     ],
+     [
+      11.0,
+      9.6
+     ],
+     [
+      8.6,
+      13.0
+     ],
+     [
+      6.0,
+      14.8
+     ],
+     [
+      2.0,
+      14.4
+     ],
+     [
+      -1,
+      14.8
+     ]
+    ],
+    "smooth": true
+   },
+   "objects": [
+    "WFWMFRDX/sharp-rock-01-a",
+    "WFWMFRDX/sharp-rock-02-a",
+    "WFWMFRDX/sharp-stone-01-a",
+    "WFWMFRDX/sharp-stone-02-a",
+    "WFWMFRDX/sharp-stone-03-a",
+    "WFWMFRDX/sharp-boulder-01-a",
+    "WFWMFRDX/sharp-boulder-02-a"
+   ],
+   "density": 0.16,
+   "min_dist": 1.6,
+   "scale": [
+    1.1,
+    2.6
+   ],
+   "rot": "random",
+   "seed": 21,
+   "tint": [
+    "#7a7a76",
+    "#6e706a",
+    "#85847e"
+   ],
+   "tint_strength": 0.6,
+   "flip": true
+  },
+  {
+   "in": {
+    "polygon": [
+     [
+      -1,
+      -1
+     ],
+     [
+      19.5,
+      -1
+     ],
+     [
+      19.0,
+      2.5
+     ],
+     [
+      17.2,
+      6.0
+     ],
+     [
+      14.0,
+      8.0
+     ],
+     [
+      11.0,
+      9.6
+     ],
+     [
+      8.6,
+      13.0
+     ],
+     [
+      6.0,
+      14.8
+     ],
+     [
+      2.0,
+      14.4
+     ],
+     [
+      -1,
+      14.8
+     ]
+    ],
+    "smooth": true
+   },
+   "objects": [
+    "WFWMFRDX/sharp-stone-01-a",
+    "WFWMFRDX/sharp-stone-02-a",
+    "WFWMFRDX/pebble-scatter-01-a"
+   ],
+   "density": 0.06,
+   "min_dist": 1.0,
+   "scale": [
+    0.6,
+    1.0
+   ],
+   "rot": "random",
+   "seed": 22,
+   "tint": [
+    "#7a7a76",
+    "#6e706a",
+    "#85847e"
+   ],
+   "tint_strength": 0.4
+  },
+  {
+   "in": {
+    "rect": [
+     0,
+     0,
+     48,
+     34
+    ]
+   },
+   "avoid": [
+    {
+     "line": [
+      [
+       -1,
+       19.4
+      ],
+      [
+       4,
+       18.4
+      ],
+      [
+       8,
+       19.0
+      ],
+      [
+       13,
+       20.4
+      ],
+      [
+       18,
+       20.8
+      ],
+      [
+       22,
+       20.6
+      ],
+      [
+       26,
+       19.0
+      ],
+      [
+       30,
+       17.4
+      ],
+      [
+       35,
+       17.0
+      ],
+      [
+       40,
+       16.8
+      ],
+      [
+       44,
+       17.6
+      ],
+      [
+       49,
+       18.8
+      ]
+     ],
+     "width": 3.0
+    },
+    {
+     "circle": [
+      37.0,
+      8.0,
+      5.4
+     ]
+    },
+    {
+     "polygon": [
+      [
+       -1,
+       -1
+      ],
+      [
+       19.5,
+       -1
+      ],
+      [
+       19.0,
+       2.5
+      ],
+      [
+       17.2,
+       6.0
+      ],
+      [
+       14.0,
+       8.0
+      ],
+      [
+       11.0,
+       9.6
+      ],
+      [
+       8.6,
+       13.0
+      ],
+      [
+       6.0,
+       14.8
+      ],
+      [
+       2.0,
+       14.4
+      ],
+      [
+       -1,
+       14.8
+      ]
+     ],
+     "smooth": true
+    },
+    {
+     "circle": [
+      31.5,
+      4.0,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      32.6,
+      12.0,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      42.5,
+      12.5,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      44.6,
+      5.6,
+      1.6
+     ]
+    },
+    {
+     "union": [
+      {
+       "ellipse": [
+        20.0,
+        13.5,
+        1.0,
+        0.55
+       ]
+      },
+      {
+       "ellipse": [
+        6.0,
+        23.0,
+        1.0,
+        0.6
+       ]
+      },
+      {
+       "ellipse": [
+        26.0,
+        26.5,
+        1.4,
+        0.8
+       ],
+       "rotate": 10
+      },
+      {
+       "ellipse": [
+        40.0,
+        26.0,
+        1.9,
+        1.0
+       ],
+       "rotate": -5
+      }
+     ],
+     "grow": 0.6
+    }
+   ],
+   "objects": [
+    "WFWMFRDX/sharp-stone-01-a",
+    "WFWMFRDX/sharp-stone-02-a",
+    "WFWMFRDX/sharp-stone-03-a"
+   ],
+   "density": 0.012,
+   "min_dist": 3.0,
+   "scale": [
+    0.5,
+    0.9
+   ],
+   "rot": "random",
+   "seed": 23,
+   "tint": [
+    "#7a7a76",
+    "#6e706a",
+    "#85847e"
+   ],
+   "tint_strength": 0.6
+  },
+  {
+   "in": {
+    "rect": [
+     0,
+     0,
+     48,
+     34
+    ]
+   },
+   "avoid": [
+    {
+     "line": [
+      [
+       -1,
+       19.4
+      ],
+      [
+       4,
+       18.4
+      ],
+      [
+       8,
+       19.0
+      ],
+      [
+       13,
+       20.4
+      ],
+      [
+       18,
+       20.8
+      ],
+      [
+       22,
+       20.6
+      ],
+      [
+       26,
+       19.0
+      ],
+      [
+       30,
+       17.4
+      ],
+      [
+       35,
+       17.0
+      ],
+      [
+       40,
+       16.8
+      ],
+      [
+       44,
+       17.6
+      ],
+      [
+       49,
+       18.8
+      ]
+     ],
+     "width": 3.0
+    },
+    {
+     "circle": [
+      37.0,
+      8.0,
+      5.4
+     ]
+    },
+    {
+     "polygon": [
+      [
+       -1,
+       -1
+      ],
+      [
+       19.5,
+       -1
+      ],
+      [
+       19.0,
+       2.5
+      ],
+      [
+       17.2,
+       6.0
+      ],
+      [
+       14.0,
+       8.0
+      ],
+      [
+       11.0,
+       9.6
+      ],
+      [
+       8.6,
+       13.0
+      ],
+      [
+       6.0,
+       14.8
+      ],
+      [
+       2.0,
+       14.4
+      ],
+      [
+       -1,
+       14.8
+      ]
+     ],
+     "smooth": true
+    },
+    {
+     "circle": [
+      31.5,
+      4.0,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      32.6,
+      12.0,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      42.5,
+      12.5,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      44.6,
+      5.6,
+      1.6
+     ]
+    },
+    {
+     "union": [
+      {
+       "ellipse": [
+        20.0,
+        13.5,
+        1.0,
+        0.55
+       ]
+      },
+      {
+       "ellipse": [
+        6.0,
+        23.0,
+        1.0,
+        0.6
+       ]
+      },
+      {
+       "ellipse": [
+        26.0,
+        26.5,
+        1.4,
+        0.8
+       ],
+       "rotate": 10
+      },
+      {
+       "ellipse": [
+        40.0,
+        26.0,
+        1.9,
+        1.0
+       ],
+       "rotate": -5
+      }
+     ],
+     "grow": 0.6
+    }
+   ],
+   "objects": [
+    "WFWMFRDX/bush-02-a",
+    "WFWMFRDX/bush-03-a",
+    "WFWMFRDX/bush-rounded-01-a",
+    "WFWMFRDX/bush-berries-01-a"
+   ],
+   "density": 0.035,
+   "min_dist": 2.2,
+   "scale": [
+    0.6,
+    1.0
+   ],
+   "rot": "random",
+   "seed": 24,
+   "tint": [
+    "#4a6e30",
+    "#3f6a2e",
+    "#55703a"
+   ],
+   "tint_strength": 0.4,
+   "flip": true
+  },
+  {
+   "in": {
+    "rect": [
+     0,
+     0,
+     48,
+     34
+    ]
+   },
+   "avoid": [
+    {
+     "line": [
+      [
+       -1,
+       19.4
+      ],
+      [
+       4,
+       18.4
+      ],
+      [
+       8,
+       19.0
+      ],
+      [
+       13,
+       20.4
+      ],
+      [
+       18,
+       20.8
+      ],
+      [
+       22,
+       20.6
+      ],
+      [
+       26,
+       19.0
+      ],
+      [
+       30,
+       17.4
+      ],
+      [
+       35,
+       17.0
+      ],
+      [
+       40,
+       16.8
+      ],
+      [
+       44,
+       17.6
+      ],
+      [
+       49,
+       18.8
+      ]
+     ],
+     "width": 3.0
+    },
+    {
+     "circle": [
+      37.0,
+      8.0,
+      5.4
+     ]
+    },
+    {
+     "polygon": [
+      [
+       -1,
+       -1
+      ],
+      [
+       19.5,
+       -1
+      ],
+      [
+       19.0,
+       2.5
+      ],
+      [
+       17.2,
+       6.0
+      ],
+      [
+       14.0,
+       8.0
+      ],
+      [
+       11.0,
+       9.6
+      ],
+      [
+       8.6,
+       13.0
+      ],
+      [
+       6.0,
+       14.8
+      ],
+      [
+       2.0,
+       14.4
+      ],
+      [
+       -1,
+       14.8
+      ]
+     ],
+     "smooth": true
+    },
+    {
+     "circle": [
+      31.5,
+      4.0,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      32.6,
+      12.0,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      42.5,
+      12.5,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      44.6,
+      5.6,
+      1.6
+     ]
+    },
+    {
+     "union": [
+      {
+       "ellipse": [
+        20.0,
+        13.5,
+        1.0,
+        0.55
+       ]
+      },
+      {
+       "ellipse": [
+        6.0,
+        23.0,
+        1.0,
+        0.6
+       ]
+      },
+      {
+       "ellipse": [
+        26.0,
+        26.5,
+        1.4,
+        0.8
+       ],
+       "rotate": 10
+      },
+      {
+       "ellipse": [
+        40.0,
+        26.0,
+        1.9,
+        1.0
+       ],
+       "rotate": -5
+      }
+     ],
+     "grow": 0.6
+    }
+   ],
+   "objects": [
+    "WFWMFRDX/bush-berries-02-a",
+    "WFWMFRDX/bush-berries-03-a",
+    "WFWMFRDX/azaleas-01-a"
+   ],
+   "density": 0.025,
+   "min_dist": 2.5,
+   "scale": [
+    0.5,
+    0.8
+   ],
+   "rot": "random",
+   "seed": 25,
+   "tint": [
+    "#4a6e30",
+    "#3f6a2e",
+    "#55703a"
+   ],
+   "tint_strength": 0.35
+  },
+  {
+   "in": {
+    "rect": [
+     0,
+     0,
+     48,
+     34
+    ]
+   },
+   "avoid": [
+    {
+     "line": [
+      [
+       -1,
+       19.4
+      ],
+      [
+       4,
+       18.4
+      ],
+      [
+       8,
+       19.0
+      ],
+      [
+       13,
+       20.4
+      ],
+      [
+       18,
+       20.8
+      ],
+      [
+       22,
+       20.6
+      ],
+      [
+       26,
+       19.0
+      ],
+      [
+       30,
+       17.4
+      ],
+      [
+       35,
+       17.0
+      ],
+      [
+       40,
+       16.8
+      ],
+      [
+       44,
+       17.6
+      ],
+      [
+       49,
+       18.8
+      ]
+     ],
+     "width": 3.0
+    },
+    {
+     "circle": [
+      37.0,
+      8.0,
+      5.4
+     ]
+    },
+    {
+     "union": [
+      {
+       "ellipse": [
+        20.0,
+        13.5,
+        1.0,
+        0.55
+       ]
+      },
+      {
+       "ellipse": [
+        6.0,
+        23.0,
+        1.0,
+        0.6
+       ]
+      },
+      {
+       "ellipse": [
+        26.0,
+        26.5,
+        1.4,
+        0.8
+       ],
+       "rotate": 10
+      },
+      {
+       "ellipse": [
+        40.0,
+        26.0,
+        1.9,
+        1.0
+       ],
+       "rotate": -5
+      }
+     ],
+     "grow": 0.6
+    }
+   ],
+   "objects": [
+    "WFWMFRDX/grass-clump-small-01-a",
+    "WFWMFRDX/wild-plant-small-01-a",
+    "WFWMFRDX/clover-patch-01-a"
+   ],
+   "density": 0.12,
+   "min_dist": 0.9,
+   "scale": [
+    0.8,
+    1.4
+   ],
+   "rot": "random",
+   "seed": 26,
+   "tint": [
+    "#4a6e30",
+    "#3f6a2e",
+    "#55703a"
+   ],
+   "tint_strength": 0.35,
+   "z": -2
+  },
+  {
+   "along": [
+    [
+     -1,
+     19.4
+    ],
+    [
+     4,
+     18.4
+    ],
+    [
+     8,
+     19.0
+    ],
+    [
+     13,
+     20.4
+    ],
+    [
+     18,
+     20.8
+    ],
+    [
+     22,
+     20.6
+    ],
+    [
+     26,
+     19.0
+    ],
+    [
+     30,
+     17.4
+    ],
+    [
+     35,
+     17.0
+    ],
+    [
+     40,
+     16.8
+    ],
+    [
+     44,
+     17.6
+    ],
+    [
+     49,
+     18.8
+    ]
+   ],
+   "objects": [
+    "WFWMFRDX/pebble-scatter-01-a",
+    "WFWMFRDX/pebble-scatter-02-a"
+   ],
+   "spacing": 2.5,
+   "jitter": 0.6,
+   "scale": [
+    0.7,
+    1.0
+   ],
+   "rot": "random",
+   "seed": 27,
+   "z": -1
+  },
+  {
+   "in": {
+    "rect": [
+     0,
+     0,
+     48,
+     34
+    ]
+   },
+   "avoid": [
+    {
+     "line": [
+      [
+       -1,
+       19.4
+      ],
+      [
+       4,
+       18.4
+      ],
+      [
+       8,
+       19.0
+      ],
+      [
+       13,
+       20.4
+      ],
+      [
+       18,
+       20.8
+      ],
+      [
+       22,
+       20.6
+      ],
+      [
+       26,
+       19.0
+      ],
+      [
+       30,
+       17.4
+      ],
+      [
+       35,
+       17.0
+      ],
+      [
+       40,
+       16.8
+      ],
+      [
+       44,
+       17.6
+      ],
+      [
+       49,
+       18.8
+      ]
+     ],
+     "width": 3.0
+    },
+    {
+     "circle": [
+      37.0,
+      8.0,
+      5.4
+     ]
+    },
+    {
+     "polygon": [
+      [
+       -1,
+       -1
+      ],
+      [
+       19.5,
+       -1
+      ],
+      [
+       19.0,
+       2.5
+      ],
+      [
+       17.2,
+       6.0
+      ],
+      [
+       14.0,
+       8.0
+      ],
+      [
+       11.0,
+       9.6
+      ],
+      [
+       8.6,
+       13.0
+      ],
+      [
+       6.0,
+       14.8
+      ],
+      [
+       2.0,
+       14.4
+      ],
+      [
+       -1,
+       14.8
+      ]
+     ],
+     "smooth": true
+    },
+    {
+     "circle": [
+      31.5,
+      4.0,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      32.6,
+      12.0,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      42.5,
+      12.5,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      44.6,
+      5.6,
+      1.6
+     ]
+    },
+    {
+     "union": [
+      {
+       "ellipse": [
+        20.0,
+        13.5,
+        1.0,
+        0.55
+       ]
+      },
+      {
+       "ellipse": [
+        6.0,
+        23.0,
+        1.0,
+        0.6
+       ]
+      },
+      {
+       "ellipse": [
+        26.0,
+        26.5,
+        1.4,
+        0.8
+       ],
+       "rotate": 10
+      },
+      {
+       "ellipse": [
+        40.0,
+        26.0,
+        1.9,
+        1.0
+       ],
+       "rotate": -5
+      }
+     ],
+     "grow": 0.6
+    },
+    {
+     "line": [
+      [
+       -1,
+       19.4
+      ],
+      [
+       4,
+       18.4
+      ],
+      [
+       8,
+       19.0
+      ],
+      [
+       13,
+       20.4
+      ],
+      [
+       18,
+       20.8
+      ],
+      [
+       22,
+       20.6
+      ],
+      [
+       26,
+       19.0
+      ],
+      [
+       30,
+       17.4
+      ],
+      [
+       35,
+       17.0
+      ],
+      [
+       40,
+       16.8
+      ],
+      [
+       44,
+       17.6
+      ],
+      [
+       49,
+       18.8
+      ]
+     ],
+     "width": 5.0
+    }
+   ],
+   "objects": [
+    "WFWMFRDX/elm-tree-4x4-01-a",
+    "WFWMFRDX/oak-tree-4x4-01-a",
+    "WFWMFRDX/maple-tree-4x4-01-a"
+   ],
+   "density": 0.012,
+   "min_dist": 4.5,
+   "scale": [
+    0.55,
+    0.85
+   ],
+   "rot": "random",
+   "seed": 28,
+   "tint": [
+    "#3e6a2e",
+    "#35602a",
+    "#4a7232",
+    "#2f5626"
+   ],
+   "tint_strength": 0.4,
+   "flip": true,
+   "z": 3,
+   "shadow": {
+    "offset": 0.45,
+    "blur": 0.3,
+    "opacity": 0.6
+   }
+  },
+  {
+   "in": {
+    "rect": [
+     0,
+     0,
+     48,
+     34
+    ]
+   },
+   "avoid": [
+    {
+     "line": [
+      [
+       -1,
+       19.4
+      ],
+      [
+       4,
+       18.4
+      ],
+      [
+       8,
+       19.0
+      ],
+      [
+       13,
+       20.4
+      ],
+      [
+       18,
+       20.8
+      ],
+      [
+       22,
+       20.6
+      ],
+      [
+       26,
+       19.0
+      ],
+      [
+       30,
+       17.4
+      ],
+      [
+       35,
+       17.0
+      ],
+      [
+       40,
+       16.8
+      ],
+      [
+       44,
+       17.6
+      ],
+      [
+       49,
+       18.8
+      ]
+     ],
+     "width": 3.0
+    },
+    {
+     "circle": [
+      37.0,
+      8.0,
+      5.4
+     ]
+    },
+    {
+     "polygon": [
+      [
+       -1,
+       -1
+      ],
+      [
+       19.5,
+       -1
+      ],
+      [
+       19.0,
+       2.5
+      ],
+      [
+       17.2,
+       6.0
+      ],
+      [
+       14.0,
+       8.0
+      ],
+      [
+       11.0,
+       9.6
+      ],
+      [
+       8.6,
+       13.0
+      ],
+      [
+       6.0,
+       14.8
+      ],
+      [
+       2.0,
+       14.4
+      ],
+      [
+       -1,
+       14.8
+      ]
+     ],
+     "smooth": true
+    },
+    {
+     "circle": [
+      31.5,
+      4.0,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      32.6,
+      12.0,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      42.5,
+      12.5,
+      1.6
+     ]
+    },
+    {
+     "circle": [
+      44.6,
+      5.6,
+      1.6
+     ]
+    },
+    {
+     "union": [
+      {
+       "ellipse": [
+        20.0,
+        13.5,
+        1.0,
+        0.55
+       ]
+      },
+      {
+       "ellipse": [
+        6.0,
+        23.0,
+        1.0,
+        0.6
+       ]
+      },
+      {
+       "ellipse": [
+        26.0,
+        26.5,
+        1.4,
+        0.8
+       ],
+       "rotate": 10
+      },
+      {
+       "ellipse": [
+        40.0,
+        26.0,
+        1.9,
+        1.0
+       ],
+       "rotate": -5
+      }
+     ],
+     "grow": 0.6
+    },
+    {
+     "line": [
+      [
+       -1,
+       19.4
+      ],
+      [
+       4,
+       18.4
+      ],
+      [
+       8,
+       19.0
+      ],
+      [
+       13,
+       20.4
+      ],
+      [
+       18,
+       20.8
+      ],
+      [
+       22,
+       20.6
+      ],
+      [
+       26,
+       19.0
+      ],
+      [
+       30,
+       17.4
+      ],
+      [
+       35,
+       17.0
+      ],
+      [
+       40,
+       16.8
+      ],
+      [
+       44,
+       17.6
+      ],
+      [
+       49,
+       18.8
+      ]
+     ],
+     "width": 5.0
+    }
+   ],
+   "objects": [
+    "WFWMFRDX/elm-tree-4x4-01-a",
+    "WFWMFRDX/oak-tree-4x4-01-a"
+   ],
+   "count": 4,
+   "min_dist": 8.0,
+   "scale": [
+    0.55,
+    0.75
+   ],
+   "rot": "random",
+   "seed": 29,
+   "tint": [
+    "#2f8a9a",
+    "#3a9aa8"
+   ],
+   "tint_strength": 0.6,
+   "z": 3,
+   "shadow": {
+    "offset": 0.45,
+    "blur": 0.3,
+    "opacity": 0.6
+   }
+  },
+  {
+   "in": {
+    "union": [
+     {
+      "ellipse": [
+       20.0,
+       13.5,
+       1.0,
+       0.55
+      ]
+     },
+     {
+      "ellipse": [
+       6.0,
+       23.0,
+       1.0,
+       0.6
+      ]
+     },
+     {
+      "ellipse": [
+       26.0,
+       26.5,
+       1.4,
+       0.8
+      ],
+      "rotate": 10
+     },
+     {
+      "ellipse": [
+       40.0,
+       26.0,
+       1.9,
+       1.0
+      ],
+      "rotate": -5
+     }
+    ],
+    "grow": 0.5
+   },
+   "objects": [
+    "WFWMFRDX/grass-clump-small-01-a",
+    "WFWMFRDX/wild-plant-small-01-a"
+   ],
+   "count": 14,
+   "min_dist": 0.6,
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "rot": "random",
+   "seed": 30,
+   "tint": [
+    "#4a6e30",
+    "#3f6a2e",
+    "#55703a"
+   ],
+   "tint_strength": 0.35
+  }
+ ],
+ "props": {
+  "scale": 1.2,
+  "upto": 2.0,
+  "min": 0.45
+ },
+ "lighting": {
+  "ambient": "#f4f0e4",
+  "ambient_intensity": 1.0
+ },
+ "weather": {
+  "sun": {
+   "direction": 45,
+   "length": 0.7,
+   "softness": 1.0,
+   "shadows": 1.0,
+   "color": "#fff0c0",
+   "intensity": 0.12
+  },
+  "clouds": {
+   "cover": 0.4,
+   "grain": 12,
+   "opacity": 0.25,
+   "seed": 3
+  }
+ }
+}
