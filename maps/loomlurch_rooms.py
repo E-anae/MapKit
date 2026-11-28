@@ -7,7 +7,7 @@ de sortie. Pour finir, chaque objet reçoit sa couche et la carte sa règle de t
 Ce que le script ajoute porte `"furnish": true` et se remplace à chaque passage ; les pièces,
 portes et le mobilier écrits à la main restent dans les fichiers JSON.
 
-    python3 maps/loomlurch_nature.py && python3 maps/loomlurch_layout.py && python3 maps/loomlurch_rooms.py      (depuis la racine de mapkit)
+    python3 maps/loomlurch_nature.py && python3 maps/loomlurch_layout.py && python3 maps/loomlurch_rooms.py      (depuis la racine du dépôt)
 """
 import json
 import math
@@ -19,12 +19,12 @@ from shapely.ops import nearest_points
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent))
-from geometry import shape  # noqa: E402
 from loomlurch_furniture import LABELS, ROOMS  # noqa: E402
 from loomlurch_layers import apply as layer  # noqa: E402
 from loomlurch_layout import FLOOR, at, tangent  # noqa: E402
 from loomlurch_wear import groups as wear  # noqa: E402
+
+from mapkit.geometry import shape  # noqa: E402
 
 FILES = {"rdc": HERE / "loomlurch_rdc.json", "etage": HERE / "loomlurch_etage.json"}
 WALL = "upLVvmXZ/walls/woodwall1darkoak"

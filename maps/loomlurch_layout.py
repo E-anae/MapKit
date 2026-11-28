@@ -7,21 +7,21 @@ communiquent : L3 (souche), L4, L9 et L7, L10 (couloir et placards), L11, L13, L
 l'écorce par un court passage. Remplace les pièces, murs et portes de bois du fichier ; les balcons, rambardes,
 clôtures et escaliers restent.
 
-    python3 maps/loomlurch_layout.py      (depuis la racine de mapkit, après loomlurch_nature.py, avant loomlurch_rooms.py)
+    python3 maps/loomlurch_layout.py      (depuis la racine du dépôt, après loomlurch_nature.py, avant loomlurch_rooms.py)
 """
 import json
 import math
 import sys
 from pathlib import Path
 
-from shapely.geometry import LineString, Point, Polygon, mapping
+from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent))
-from geometry import shape  # noqa: E402
 from loomlurch_tree import SWELLINGS, TRUNK  # noqa: E402
+
+from mapkit.geometry import shape  # noqa: E402
 
 FILES = {"rdc": HERE / "loomlurch_rdc.json", "etage": HERE / "loomlurch_etage.json"}
 RIM = 1.3

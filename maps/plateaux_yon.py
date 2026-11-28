@@ -7,7 +7,7 @@ tour en ruine cerclé de pierres, les ruches de paille de Mudlump et une souche 
 épars (quelques-uns aux feuilles bleues, on est en Féerie), fleurs et mares. Plein jour, ciel changeant.
 1 case = 1,50 m, 70 px par case comme les autres cartes de combat de la campagne.
 
-    python3 maps/plateaux_yon.py   (depuis la racine de mapkit), puis cli.py render maps/plateaux_yon.json
+    python3 maps/plateaux_yon.py   (depuis la racine du dépôt), puis mapkit render maps/plateaux_yon.json
 """
 import json
 import math

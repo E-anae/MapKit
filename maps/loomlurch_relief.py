@@ -12,9 +12,8 @@ pit », tronc haut de « 3 cases (4.5 m) ».
 - Rez-de-chaussée : les pièces sont au niveau du sol, creusées dans le tronc et montrées en coupe : ni ombrage, ni
   ombre portée, ni paroi n'y entrent (`avoid`). Étage : les pièces et les balcons sont un creux dans le dessus du
   tronc, dont la paroi se voit."""
-from shapely.ops import unary_union
-
 from loomlurch_tree import BRIDGES, pieces
+from shapely.ops import unary_union
 
 TRUNK_HEIGHT = 3.0
 TRUNK_WIDTH = 11.0  # largeur (cases) à partir de laquelle un tronçon atteint TRUNK_HEIGHT

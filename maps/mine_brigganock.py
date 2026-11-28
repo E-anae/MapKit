@@ -6,7 +6,7 @@ Souhait-Fendu (60 m de fond, où luisent les pierres de souhait malignes) est fr
 bois à garde-corps. Corniches rocheuses de part et d'autre, outils et étais des brigganocks. 1 case = 1,50 m,
 70 px par case comme les autres cartes de combat de la campagne.
 
-    python3 maps/mine_brigganock.py   (depuis la racine de mapkit), puis cli.py render maps/mine_brigganock.json
+    python3 maps/mine_brigganock.py   (depuis la racine du dépôt), puis mapkit render maps/mine_brigganock.json
 """
 import json
 import random

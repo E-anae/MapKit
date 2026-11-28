@@ -10,7 +10,7 @@ autour du four où brûle l'élémentaire de feu (grille d'Elkhorn, chaîne de M
 
 Ce que le script ajoute est marqué `night` et remplacé à chaque passage ; les échanges d'objets sont idempotents.
 
-    python3 maps/loomlurch_night.py      (depuis la racine de mapkit, après loomlurch_rooms.py)
+    python3 maps/loomlurch_night.py      (depuis la racine du dépôt, après loomlurch_rooms.py)
 """
 import json
 import math
@@ -19,7 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from loomlurch_nature import BEDS, PENS, PUMPKINS, poly  # noqa: E402
+from loomlurch_nature import BEDS, PUMPKINS, poly  # noqa: E402
 
 FILES = {"rdc": HERE / "loomlurch_rdc.json", "etage": HERE / "loomlurch_etage.json"}
 # objet d'avant -> (objet de la nuit, options) : le saccage du repérage, la boîte de Cradlefall vide, la grille d'Elkhorn

@@ -7,7 +7,7 @@ obsidienne, marbre). Au centre, un petit plateau à damier et des pions de pierr
 des braises mourantes d'un feu de camp. Le plateau tombe en falaise au nord, dans les nuages ; un sentier
 monte du sud. 1 case = 1,50 m, 70 px par case comme les autres cartes de combat de la campagne.
 
-    python3 maps/cromlech_serrebourg.py   (depuis la racine de mapkit), puis cli.py render maps/cromlech_serrebourg.json
+    python3 maps/cromlech_serrebourg.py   (depuis la racine du dépôt), puis mapkit render maps/cromlech_serrebourg.json
 """
 import json
 import math

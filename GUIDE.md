@@ -1,144 +1,137 @@
-# Guide : faire une belle carte avec mapkit
+# Guide: making a good-looking map with mapkit
 
-Outil : ce dépôt (Python, Pillow, numpy, shapely ; `pip install -r requirements.txt`). Galerie de textures et d'objets : voir le README (`MAPKIT_GALLERY`). Format complet du fichier : `README.md` ; ce guide dit comment s'en servir pour que le rendu soit au moins aussi beau que la référence. Les commandes se lancent depuis la racine du dépôt.
+The [README](README.md) describes every key of the map format. This guide is about method: how to use those keys so the result is at least as good as the reference you are working from. Commands run from the repository root, with mapkit installed (`pip install -e .`) and a gallery available (`MAPKIT_GALLERY`).
 
-Une carte se garde comme un script `maps/<nom>.py` qui écrit `<nom>.json` (modèle : `maps/cromlech_serrebourg.py`), puis `cli.py render`. Le script se décrit dans la section « Cartes construites » du README.
+Keep a map as a script `maps/<name>.py` that writes `<name>.json` (model: `maps/cromlech_serrebourg.py`), then `mapkit render`. Describe the script in [maps/README.md](maps/README.md).
 
-## 1. Partir d'une référence, pas d'une idée
+## 1. Start from a reference, not from an idea
 
-Le croquis de l'utilisateur n'est pas un plan à interpréter : c'est l'objectif visuel. Ce qui est sur le croquis (formes, contrastes, couleurs, tailles des choses) doit se retrouver sur la carte, en mieux.
+A sketch is not a plan to interpret: it is the visual target. What is on the sketch (shapes, contrast, colours, sizes) must be on the map, done better.
 
-- **Mesurer le croquis** : taille en pixels divisée par les pixels par case donne `size` (les notes de campagne disent « 1 case = 70 px » : `ppc` 70). Poser une grille sur le croquis pour relever chaque élément en cases :
+- **Measure the sketch**: its size in pixels divided by pixels per cell gives `size` (campaign notes often say "1 cell = 70 px": `ppc` 70). Draw a grid on it to read every element in cells:
   ```bash
-  python3 -c "from PIL import Image,ImageDraw;im=Image.open('croquis.jpg').convert('RGB');d=ImageDraw.Draw(im);p=70
-  [d.line([(x,0),(x,im.height)],fill=(255,0,0)) for x in range(0,im.width,p*5)];[d.line([(0,y),(im.width,y)],fill=(255,0,0)) for y in range(0,im.height,p*5)];im.thumbnail((1600,1600));im.save('grille.jpg')"
+  python3 -c "from PIL import Image,ImageDraw;im=Image.open('sketch.jpg').convert('RGB');d=ImageDraw.Draw(im);p=70
+  [d.line([(x,0),(x,im.height)],fill=(255,0,0)) for x in range(0,im.width,p*5)];[d.line([(0,y),(im.width,y)],fill=(255,0,0)) for y in range(0,im.height,p*5)];im.thumbnail((1600,1600));im.save('grid.jpg')"
   ```
-  (un trait toutes les 5 cases). Lister ensuite chaque élément : position, taille en cases, matière, couleur.
-- **Relever la palette** du croquis (sol, eau, roche, végétation) et s'en servir pour les `tint` :
+  (one line every 5 cells). Then list each element: position, size in cells, material, colour.
+- **Sample the palette** of the sketch (ground, water, rock, vegetation) and use it for `tint`:
   ```bash
-  python3 -c "from PIL import Image;im=Image.open('croquis.jpg').convert('RGB');x,y,w,h=0,0,300,300;print('#%02x%02x%02x'%im.crop((x,y,x+w,y+h)).resize((1,1),Image.BOX).getpixel((0,0)))"
+  python3 -c "from PIL import Image;im=Image.open('sketch.jpg').convert('RGB');x,y,w,h=0,0,300,300;print('#%02x%02x%02x'%im.crop((x,y,x+w,y+h)).resize((1,1),Image.BOX).getpixel((0,0)))"
   ```
-- **Sans croquis**, regarder des cartes finies du même genre dans la galerie : `cli.py search maps <mot>` puis `cli.py sheet maps <mot> -o ref.png` (842 cartes : lac, pont, mine, forêt, taverne...). Elles montrent la densité d'objets, les bords et la lumière à viser.
+- **Without a sketch**, look at finished maps of the same kind in the gallery: `mapkit search maps <word>`, then `mapkit sheet maps <word> -o ref.png`. They show the object density, edges and light to aim for.
 
-## 2. Boucle de travail
+## 2. Working loop
 
-1. **Choisir une famille** : `cli.py packs <mot>` liste les packs (thème, genre, textures par type, objets) ; `cli.py packs "Nom exact" -o style.png` montre un sol, des murs, des portes et des objets du pack. Un pack qui a sol, mur et objets donne une carte cohérente ; le compléter ensuite. WFW (`WFWMFRDX/`) et Natural Walls and Cliffs (`H0qJGoEK/`) vont ensemble et couvrent la plupart des extérieurs.
-2. **Chercher** : `cli.py tags objects [mots] [--pack nom]` donne le vocabulaire de mots-clés ; `search objects --tag tables --tag wooden --not-tag broken` filtre (mot entier, pluriel admis). Les mots de la requête cherchent dans le nom, le pack et les mots-clés ; plusieurs mots doivent tous correspondre. Textures : `search textures <mot> --kind floor|wall|terrain|path|material|cave|portal`.
-3. **Voir avant de choisir** : `cli.py sheet objects|textures <mot> [--pack] [--tag] -o planche.png`, puis lire la planche. Choisir par la vue, jamais par le nom : `boulder` peut être une boule lisse de dessin animé, `crystal` un cristal rouge, `stump` une souche brûlée.
-4. **Tester une matière ou un réglage douteux sur une petite carte** (20x12 cases, `ppc` 48, rendu en 3 s) avant de le poser sur la grande.
-5. **Écrire le script**, le lancer, rendre : `cli.py render maps/x.json -o maps/x.png`. Une carte qui a du relief (`elevation`) se vérifie d'abord par `cli.py heights maps/x.json -o hauteurs.png` : teintes d'altitude, courbes de niveau, parois en magenta, cote de chaque zone et quadrillage numéroté. Lire cette vue avant le rendu final : ce qui doit être en hauteur l'est-il, aucun objet du sol bas n'est-il posé sur une paroi.
-6. **Comparer côte à côte avec la référence**, au même cadrage :
+1. **Pick a family**: `mapkit packs <word>` lists packs (theme, genre, textures by kind, objects); `mapkit packs "Exact Name" -o style.png` shows a floor, walls, doors and objects of one pack. A pack with floor, wall and objects gives a coherent map; complete it afterwards. WFW (`WFWMFRDX/`) and Natural Walls and Cliffs (`H0qJGoEK/`) go together and cover most outdoor maps.
+2. **Search**: `mapkit tags objects [words] [--pack name]` gives the keyword vocabulary; `mapkit search objects --tag tables --tag wooden --not-tag broken` filters (whole words, plurals accepted). Query words search the name, the pack and the keywords, and all of them must match. Textures: `mapkit search textures <word> --kind floor|wall|terrain|path|material|cave|portal`.
+3. **Look before choosing**: `mapkit sheet objects|textures <word> [--pack] [--tag] -o sheet.png`, then read the sheet. Choose by sight, never by name: a `boulder` can be a smooth cartoon ball, a `crystal` a red gem, a `stump` a burnt one.
+4. **Try a doubtful material or setting on a small map** (20x12 cells, `ppc` 48, renders in about 3 s) before using it on the big one.
+5. **Write the script**, run it, render: `mapkit render maps/x.json -o maps/x.png`. A map with `elevation` is checked first with `mapkit heights maps/x.json -o heights.png`: altitude tints, contour lines, cliff faces in magenta, heights and a numbered grid. Read that view before the final render: is what should be high actually high, and is no low-ground object sitting on a cliff face?
+6. **Compare side by side with the reference**, at the same framing:
    ```bash
-   python3 -c "from PIL import Image;a=Image.open('croquis.jpg').convert('RGB');b=Image.open('maps/x.png').convert('RGB').resize(a.size);c=Image.new('RGB',(a.width*2,a.height));c.paste(a);c.paste(b,(a.width,0));c.thumbnail((2400,2400));c.save('cote.jpg')"
+   python3 -c "from PIL import Image;a=Image.open('sketch.jpg').convert('RGB');b=Image.open('maps/x.png').convert('RGB').resize(a.size);c=Image.new('RGB',(a.width*2,a.height));c.paste(a);c.paste(b,(a.width,0));c.thumbnail((2400,2400));c.save('side.jpg')"
    ```
-   Lire `cote.jpg` et noter, pour chaque élément, ce que la référence fait mieux (contraste, netteté des bords, taille, couleur). Puis regarder les détails à pleine résolution : `render --crop x,y,l,h` (en cases).
-7. Corriger et recommencer **jusqu'à ce que la carte ne perde plus la comparaison**, au moins 3 passages. Ne pas rendre une carte que la référence bat encore sur un point visible.
+   For each element, note what the reference does better (contrast, crisp edges, size, colour). Then look at details at full resolution: `mapkit render ... --crop x,y,w,h` (in cells).
+7. Fix and repeat **until the map no longer loses the comparison**, at least three passes. Do not ship a map that the reference still beats on something visible.
 
-Une requête texte à la place d'un identifiant est acceptée, mais le rendu affiche l'identifiant retenu : le recopier dans le fichier.
+A text query is accepted instead of an id, but the render prints the id it picked: copy it into the file.
 
-## 3. Ce que mapkit sait faire, et quand s'en servir
+## 3. What mapkit does, and when to use it
 
-Ordre de dessin : fond et `terrain`, `materials`, chemins `z` -2, `bark`, sols des pièces, chemins `z` -1, pièces `z` > 0, flaques et neige au sol, relief (ombrage des pentes, ombre portée, parois), objets `z` < 0, murs et leur ombre, portes, chemins `z` >= 0, objets `z` >= 0, `overlays`, saison, fumée, clarté par la hauteur, givre, nuages et soleil, lumière, `overlays` `after_light`, brouillard et pluie, flocons, cendres et braises, grille, `labels`.
+### Ground (`background`, `terrain`)
 
-### Sols et terrains (`background`, `terrain`)
+- **Texture scale**: `tile` (tile width in cells, otherwise the catalogue's), `scale` (multiplier), `offset` [x, y]. A texture whose repetition or cells show (water `water-01-a`, tiles) is fixed here: look at a full-resolution crop.
+- **Edge**: `feather` (fade, cells), `roughness` (noise amplitude, cells), `grain` (noise size). The edge is only firmed up when `roughness` exceeds `feather`: `roughness` > `feather` gives a crisp ragged edge (shore, scree, grass biting into dirt); `feather` > `roughness` gives a wide milky fade that reads as mist. For a readable edge: `feather` 0.2 to 0.5, `roughness` 0.8 to 2.
+- **Patches without drawing shapes**: `mottle` `{"grain","cover","soft"}` (grass, moss, gravel, dirt in patches). A large ground is never flat: 3 or 4 mottled layers.
+- **Depth**: `edge` `{"color","width","opacity"}` tints the inside along the edge (water darkening offshore, a pond, a ditch).
+- A `line` shape with `width` is a smooth band (dirt trail, stream, long cast shadow).
 
-Chaque couche : `texture`, `shape` (forme ou `"full"`), `opacity`, `tint` + `tint_strength`, `seed`.
-- **Échelle de la texture** : `tile` (largeur d'une tuile en cases, sinon celle du catalogue), `scale` (multiplie), `offset` [x, y]. Une texture dont on voit la répétition ou les cellules (eau `water-01-a`, carrelage) se règle ici : regarder un crop à pleine résolution.
-- **Bord** : `feather` (fondu, cases) et `roughness` (amplitude du bruit, cases), `grain` (taille du bruit). Le code n'affermit le bord que si `roughness` dépasse `feather` : `roughness` > `feather` donne un bord net et déchiqueté (rive, éboulis, herbe qui mord la terre) ; `feather` > `roughness` donne un fondu large et laiteux qui se lit comme de la brume. Pour un bord lisible : `feather` 0.2 à 0.5, `roughness` 0.8 à 2.
-- **Taches sans dessiner de formes** : `mottle` `{"grain","cover","soft"}` (herbe, mousse, gravier, terre par plaques). Un grand sol n'est jamais un aplat : 3 ou 4 couches tachetées.
-- **Profondeur** : `edge` `{"color","width","opacity"}` teinte le dedans le long du bord (eau qui fonce vers le large, mare, fossé).
-- Une forme `line` avec `width` fait une bande lissée (chemin de terre, ruisseau, ombre portée longue).
+### Bordered materials (`materials`)
 
-### Matières bordées (`materials`)
+A `material` texture is a fill plus its border band drawn outward (`border_width`). The most useful: painted shores `vNMdoonO/materials/ocean-{calm,rough,storm,nighttime,tropical}-{dirt,grass,rivulet}-edge-*` (water and shore in one piece, much nicer than terrain water with a blurred edge), mounds `H0qJGoEK/materials/texture-grass-b-mound-*`, dirt ledges `texture-dirt-*-dirt-ledge`, water `texture-water-*`. Trap: on a small closed shape (a circle under 8 cells) the band comes loose from the fill and leaves a visible ring of background; keep materials for large soft shapes (shores, lake banks) and test on a small map.
 
-Texture de type `material` : un remplissage et sa bande de bord dessinée vers l'extérieur (`border_width`). Les plus utiles : rivages peints `vNMdoonO/materials/ocean-{calm,rough,storm,nighttime,tropical}-{dirt,grass,rivulet}-edge-*` (eau et rive d'un seul tenant, bien plus belle qu'une eau de `terrain` avec un bord flou), buttes `H0qJGoEK/materials/texture-grass-b-mound-*`, corniches de terre `texture-dirt-*-dirt-ledge`, eau `texture-water-*`. Piège : sur une petite forme fermée (cercle de moins de 8 cases), la bande se décolle du remplissage et laisse un anneau de fond visible ; réserver les matières aux grandes formes douces (rivage, rive de lac) et tester sur une petite carte.
+### Rooms, walls, caves (`rooms`, `walls`, `portals`)
 
-### Pièces, murs, grottes (`rooms`, `walls`, `portals`)
+- A pit or chasm is carved with a room `depth` of 2 to 3 and `depth_opacity` 0.8. A room without `wall` or `cave` is a crisp cut-out floor (ruin paving, chasm), drawn in list order: a later room covers an earlier one.
+- A thick wall (`wall_width` 0.8 to 1.4) of large stones reads better than a thin line for a tower or rampart seen from above.
+- `light` on a portal: closed but lets light through (a window); `open`: open, lets light through.
+- **A round structure is built from nested rooms** (tower, well, altar, brazier): a paved disc, a ring (`circle` with a smaller `subtract`) of large pale slabs edged with a thin wall (`DTJ7xyKp/walls/dungeon-room-builder-dark-thin-wall`, `wall_width` 0.18), a bowl in the middle (tinted `ash-01-a` floor, `upLVvmXZ/walls/woodwall1` wall for a copper rim). Much closer to a sketch than an enlarged brazier object. Example: `maps/balises_feeriques.py`.
+- Room ids then work as shapes in `scatter`, `lighting.zones`, `weather`, `elevation` and `paths.clip`, but not in `terrain` (drawn before rooms).
 
-- Pièce : `id`, `shape`, `floor` (texture floor, terrain, material ou cave), `wall` (texture wall) ou `cave` (sol et paroi rocheuse épaisse), `wall_width`, `depth` et `depth_opacity` (ombre intérieure le long du bord : une fosse, un gouffre se creusent avec `depth` 2 à 3 et `depth_opacity` 0.8), `floor_tile`, `floor_scale`, `tint`, `z` (pièce surélevée dessinée par-dessus les chemins `z` -1). Une pièce sans `wall` ni `cave` est un sol découpé net (dallage d'une ruine, gouffre), posé dans l'ordre de la liste : une pièce citée après une autre la recouvre.
-- Les murs suivent tout le contour, trous compris. Un mur épais (`wall_width` 0.8 à 1.4) en grosses pierres se lit mieux qu'un trait fin pour une tour ou un rempart vus de haut.
-- Murs libres `walls` : `points`, `closed`, `smooth`, `width` (muret, palissade, parapet).
-- `portals` : `{"room","side","pos"}` (pièce rectangulaire) ou `{"at":[x,y],"rotation"}` ; `kind` door, window ou broken (brèche), ou `texture` ; `width`, `thickness`, `open` (ouverte, laisse passer la lumière), `light` (fermée mais laisse passer la lumière : fenêtre), `flipped`.
-- `wall_shadow` : `false`, ou `{"length","blur","opacity","direction"}` (défaut 0.3, 0.22, 0.5, 60 degrés) ; le soleil de `weather` le remplace.
-- **Une structure ronde se construit en pièces emboîtées** (tour, puits, autel, braséro) : un disque de dallage, un anneau (`circle` moins `subtract` d'un cercle plus petit) au sol de grosses dalles claires bordé d'un mur fin (`DTJ7xyKp/walls/dungeon-room-builder-dark-thin-wall`, `wall_width` 0.18), un bol au centre (sol `ash-01-a` teinté, mur `upLVvmXZ/walls/woodwall1` pour un rebord de cuivre). C'est bien plus fidèle à un croquis qu'un objet de braséro agrandi. Exemple : `maps/balises_feeriques.py`.
-- Les ids de pièce servent ensuite de formes dans `scatter`, `lighting.zones`, `weather` et `paths.clip`, pas dans `terrain` (dessiné avant les pièces).
+### Paths (`paths`)
 
-### Chemins (`paths`)
+`z` -2 on the ground under everything (banks, ledges, cliff edges `H0qJGoEK/paths/stone-cliff-*`, grass borders `WFW paths/grass-border-*`), `z` -1 under raised rooms, `z` 0 over walls (plank bridge `WFW paths/deck-straight-*`, rope `paths/rope-straight-01-a`, chain, rail, rug). A bridge, palisade, quay or railing is better built from paths than from one stretched object.
 
-Texture de type path étirée le long d'une ligne : `points`, `width`, `smooth` (vrai par défaut), `closed`, `z`. `z` -2 au sol sous tout (berges, corniches, bord de falaise `H0qJGoEK/paths/stone-cliff-*`, bord d'herbe `WFW paths/grass-border-*`), `z` -1 sous les pièces surélevées, `z` 0 par-dessus les murs (pont en planches `WFW paths/deck-straight-*`, corde `paths/rope-straight-01-a`, chaîne, rail, tapis). `clip` (id ou liste d'ids de pièces) coupe le chemin net aux contours de ces pièces, `clip_grow` élargit la découpe. Un pont, une palissade, un quai, une rambarde se construisent mieux en chemins qu'en un seul objet étiré.
+### Living wood (`bark`)
 
-### Bois vivant (`bark`)
+Trunks, branches, roots, stumps and root bridges in procedural bark that follows the curve. Example: `maps/loomlurch_tree.py`.
 
-Tronc, branches, racines, souche, pont de racines en écorce procédurale qui suit la courbe : groupes de `parts` (`points`, `width` nombre ou liste du pied au bout ; un seul point fait une loupe ou une souche), `color`, `dark`, `light`, `grain`, `outline`, `relief`, `moss`, `shadow`, `seed`. Exemple : `maps/loomlurch_tree.py`.
+### Objects and scatters (`objects`, `scatter`, `props`)
 
-### Objets et semis (`objects`, `scatter`, `props`)
+- `color` is mandatory on a COLORABLE object; `tint_strength` 0.4 to 0.9 on painted ones. `height` on a standing stone, pillar or upright rock stretches its shadow along the sun. Objects tagged floor, liquid, debris, light or vegetation have no shadow by default.
+- `w` measures the whole image, empty margins included: a brazier at `w` 4 may cover only 3 cells. Check the size on the render, not in the file.
+- In a scatter, `in` takes a shape or a room id; use `{"rect":[0,0,W,H]}` for the whole map (`"full"` is not accepted). An id prefix picks among the variants.
+- `props` enlarges small objects for readability without touching large ones.
 
-- Objet : `object`, `x`, `y` (centre, cases), `w` (largeur en cases) ou `scale`, `rot`, `flip_x`, `flip_y`, `color` (objet COLORABLE : obligatoire), `tint` + `tint_strength` (objet peint : 0.4 à 0.9), `shadow` (booléen ou `{"offset","blur","opacity"}` en cases), `height` (cases : ombre étirée depuis la base, dans le sens du soleil, pour un menhir, un pilier, un rocher dressé), `z`, `fixed` (échappe à `props`). Les objets marqués sol, liquide, débris, lumière, végétation n'ont pas d'ombre par défaut.
-- `w` mesure l'image entière, marges vides comprises : un braséro à `w` 4 peut ne couvrir que 3 cases. Vérifier la taille obtenue sur le rendu, pas dans le fichier.
-- Semis : `objects` (ids, requêtes, ou préfixe d'id qui tire parmi les variantes ; `variants` nombre de résultats gardés pour une requête), dans `in` (forme ou id de pièce ; `{"rect":[0,0,W,H]}` pour toute la carte, `"full"` n'est pas admis) moins `avoid` (liste), rétréci de `inset` ; `count` ou `density` (par case), `min_dist` ; ou le long d'une ligne `along` avec `spacing`, `jitter`, `closed`, `smooth`. Puis `scale` [min, max], `rot` ("random" ou degrés), `flip`, `color` et `tint` (un hex ou une liste tirée au hasard), `tint_strength`, `shadow`, `height` (multipliée par l'échelle), `z`, `seed`.
-- `props` `{"scale","upto","min"}` agrandit pour la lecture les objets `z` >= 0 sans toucher aux grands.
+### Light (`lighting`)
 
-### Lumière (`lighting`)
+Light multiplies the colour below: a source over a black floor (chasm, void) shows nothing. For a glow in the dark, place a tinted halo first (`WFW round-light-overlay-01-a`, `tint`, `z` -1, `shadow` false) and the source on top (`maps/mine_brigganock.py`), or an `overlays` layer with `after_light` (embers: `lava-01-a` with `mottle` grain 0.16). A cone makes a lighthouse or a dark lantern; a rectangle, the light of a window or skylight.
 
-La lumière multiplie la couleur du dessous : une source sur un sol noir (gouffre, vide) ne montre rien. Pour une lueur dans le noir, poser d'abord un halo teinté (`WFW round-light-overlay-01-a`, `tint`, `z` -1, `shadow` false) puis la source par-dessus (`maps/mine_brigganock.py`), ou une couche `overlays` `after_light` (braises : `lava-01-a` avec `mottle` à grain 0.16).
+### Height and relief (`elevation`)
 
-`ambient` + `ambient_intensity` pour toute la carte ; `zones` `[{"shape" ou "rooms":[ids],"ambient","ambient_intensity","feather"}]` la remplacent par endroits (pièces chaudes, gouffre noir) ; `sources` `[{"x","y","radius","color","intensity","falloff" (part pleine avant le fondu, 0.25),"softness","shadows" (arrêtée par les murs),"shape":"circle|cone|rect","rotation","angle","width","height"}]`. Un cône fait un phare, une lanterne sourde ; un rectangle, la lumière d'une fenêtre ou d'une lucarne.
+A top-down map does not say what is high: `elevation` declares it and the map derives four effects from it. Full example: `examples/relief.json`.
 
-### Hauteur et relief (`elevation`)
+- **Zones** are applied in order: a dais on a plateau comes after it, with `add`. Overlapping parts (trunk, branches and roots of a fallen tree) use `max`, grouped into height bands (one zone per band, not one per piece: each zone costs a full-map mask). `avoid` keeps a room shown in cutaway out of the relief (`maps/loomlurch_relief.py`). Plateau, dais, pit, chasm: `slope` 0. Hill, mound, hollow: `slope` 2 to 4.
+- **Slope shading and cast shadows** (`relief`): a gentle hill only reads through them; raise `strength` to 0.8 if it still looks flat.
+- **Cliff faces** (`cliffs`): drawn over the low ground below a south edge (or inside the north edge of a pit). Never place a low-ground object on a cliff face: the `heights` view shows faces in magenta.
+- **Depth** (`depth`): this is what gives a chasm or a sunken courtyard its depth.
+- Relief does not replace material: a rocky plateau keeps its rock texture as `terrain` on the same shape, a pit its dark floor; relief adds the wall and the light.
 
-Une carte vue de dessus ne dit pas ce qui est haut : `elevation` le déclare et la carte en tire quatre effets, tous réglables ou coupés (`false`). Exemple complet : `examples/relief.json`.
+### Weather (`weather`) and top layers (`overlays`)
 
-- **Zones** : `{"shape" (forme ou id de pièce),"height" (cases, 1 case = 1,5 m ; négatif pour une fosse),"slope" (largeur de la pente en cases, 0 : à pic),"mode" ("set" ou "add"),"noise","grain"}`, posées dans l'ordre : une estrade sur un plateau se déclare après lui, en `add` ; des parties qui se chevauchent (tronc, branches, racines d'un arbre couché) se posent en `max`, regroupées par tranches de hauteur (une zone par tranche, pas une par morceau : chaque zone coûte un masque pleine carte). `avoid` garde hors du relief une pièce vue en coupe (`maps/loomlurch_relief.py`). Un plateau, une estrade, une fosse, un gouffre : `slope` 0. Une colline, une butte, une cuvette : `slope` 2 à 4.
-- **Ombrage des pentes et ombre portée** (`relief`) : les pentes face au soleil s'éclairent, les autres foncent (`strength` 0.55), et ce qui est haut jette son ombre sur ce qui est bas, dans le sens et à la longueur du soleil de `weather` (`shadows` 0.45). Une colline à pente douce ne se lit que par là : monter `strength` à 0.8 si elle reste plate.
-- **Parois** (`cliffs`) : la carte est vue un peu penchée vers le haut de l'image, donc le bord sud d'un plateau et le bord nord d'une fosse montrent leur paroi, haute de `tilt` (0.5) case par case de dénivelé, posée sur le sol bas (le plan des cases ne bouge pas). Roche procédurale (stries, fissures, pied irrégulier, liseré clair au sommet, ombre au pied) teintée par `color`, ou une texture (`texture`, `tint`). Ne pas poser d'objet du sol bas sur une paroi : la vue `heights` la montre en magenta.
-- **Clarté par la hauteur** (`depth`) : ce qui est haut s'éclaircit (`light` par case), ce qui est bas fonce (`dark`) et se voile (`haze`, `haze_per_cell`), objets compris. C'est ce qui donne la profondeur d'un gouffre ou d'une cour en contrebas.
-- **Parallaxe** (`parallax`) : un objet posé en hauteur est un peu plus grand (`scale` 0.04 par case), au fond d'une fosse un peu plus petit.
-- Le relief ne remplace pas la matière : un plateau rocheux garde sa texture de roche en `terrain` sur la même forme, une fosse son sol sombre ; le relief ajoute la paroi et la lumière.
+- Values that work: README `weather` section and `maps/cromlech_serrebourg.py`.
+- `time`: start from a time of day, then change one setting (`"sun": {"direction": 300}`) rather than writing everything.
+- `wind`: a storm wants wind (0.7 to 1); a calm night does not.
+- `season`: more accurate than tinting trees one by one.
+- `smoke` for chimneys, fires and campfires; `ash` for a burning town, a volcano, a pyre.
+- `overlays` for what sits over objects; `after_light` for what glows (embers, fireflies). `mapkit search textures overlay`.
 
-### Météo (`weather`) et couches du dessus (`overlays`)
+### The rest
 
-- `sun` (direction et longueur des ombres de tout, teinte chaude), `clouds`, `rain` (traits, éclaboussures, `wet`, `puddles`), `snow` (congères, `frost`, flocons), `fog` (un voile ou une liste, `in`, `avoid`), `avoid` (garde les pièces au sec). Valeurs qui marchent : README, section `weather`, et `maps/cromlech_serrebourg.py`.
-- `time` (`dawn`, `morning`, `noon`, `afternoon`, `dusk`, `night`) : règle le soleil et l'ambiance d'un mot ; ce que le fichier donne (`sun`, `lighting.ambient`) l'emporte clé par clé. Partir d'une heure, puis corriger un seul réglage (`"sun": {"direction": 300}`) plutôt que tout écrire.
-- `wind` `{"direction" (vers où il souffle),"strength"}` : penche la pluie, étire flocons, cendres et braises en traînées, allonge brouillard et nuages en bancs, emporte la fumée. Un orage veut du vent (0.7 à 1) ; une nuit calme, pas.
-- `season` (`spring`, `summer`, `autumn`, `winter`, ou `{"name","strength","grain"}`) : change les verts sans toucher pierre, bois, eau ni pièces ; le feuillage (objets) prend la saison pleine, l'herbe au sol une version adoucie (l'herbe d'automne jaunit, les feuilles rougissent). Plus juste que des arbres teintés un par un.
-- `smoke` (un panache ou une liste `{"x","y","length","width","spread","direction","color","dark","shadow","opacity"}`) : cheminée, incendie, feu de camp ; bouffées claires sur un corps sombre, ombre au sol décalée, dans le sens du vent. `ash` `{"density","size","color","embers","ember_color","in","avoid"}` : cendres qui tombent et braises qui luisent (ville en feu, volcan, bûcher).
-- `overlays` : couches de texture par-dessus les objets (mêmes clés qu'une couche de `terrain`) ; `after_light` pour ce qui luit (braises, lucioles). `search textures overlay`.
+`labels` belong on a game master's map, never on the players' one; `grid` only if the map goes to a table without its own grid.
 
-### Le reste
+## 4. What makes a map good-looking and playable
 
-`labels` (`text`, `x`, `y`, `size`, `color`, `pill`, `pill_color`) pour une carte de MJ, jamais sur la carte des joueurs ; `grid` seulement si la carte est destinée à une table sans grille ; `title`, `comment`, `seed`. Les tokens de la galerie ne sont pas utilisés par l'outil.
+- **Readable first**: it is a game map seen on a screen. Walkable ground stays clear: `ambient_intensity` 0.9 to 1 outdoors, even at dusk (the cool tint is enough to tell the time); darkness (0.4 to 0.7) goes in `zones` over what is not played (chasm, deep water, back of a cave), never over everything. Night is told by the colour of the ambient and pools of warm light, not by a dark image.
+- **Crisp edges**: shore, cliff edge, grass and rock boundary are drawn with a `z` -2 path, a bordered material, or a terrain with `roughness` > `feather`. No soft translucent layer over a ground of different contrast: it reads as fog.
+- **One colour per material, taken from the reference**: grass, rock and water tinted to the sampled palette; no acid green (tint grass toward olive `#6a7a45` and lower `tint_strength` on bright layers).
+- **Floor and wall from the same family** (same pack), a ground that is never flat, never an empty area: at least 1 object per 8 cells, clutter from `scatter` (rubble, grass, pebbles) with `rot` "random" and varied `scale`.
+- **Large structures have weight**: a tower, rampart or plinth has a thick textured edge, blocks and mossy rock at its foot (a dense scatter in a ring around it), and a long cast shadow (a dark `line` band at `opacity` 0.55 to 0.7, `feather` 0.6 to 1, along the sun, or `height` on an object).
+- **Objects at the right size**: compare with the reference; `props` grows the small ones.
+- **Forest**: WFW painted trees (`elm-tree-4x4-01-a`, `oak-tree-4x4-01-a`, `maple-tree-4x4-01-a`, `*-tree-large-*`; `*-small` and `*-tiny` are one-cell shrubs) in two scatters, `tint` from a list of greens (`tint_strength` 0.4), `flip`, canopy shadow `{"offset":0.5,"blur":0.35,"opacity":0.65}`. Round colorable trees look like identical balls.
+- **Water**: the painted `vNMdoonO/ocean-calm-15x15` tinted to the sampled colour (`tint_strength` 0.75 to 0.8 for a night blue, `scale` 0.7), a second darker mottled layer, a lighter turquoise band along the shore (a `line` offset toward open water, `feather` 0.9), then sand on top with a crisp edge (`roughness` 0.5, `grain` 2.5, `feather` 0.15). No `water-small-waves` overlay: its strokes read as rain.
+- **Moor, field**: grass tinted dark olive (`#454d2c` to `#4a5a2c`, `tint_strength` 0.55) with dark dirt patches (`mottle` cover 0.28); a rock field in light `stone-base-texture-01-a` plus `cracked-stone-01-a` at 0.5 for cracks, and big dense `sharp-*` rocks (`scale` 1.1 to 2.6).
+- **Rocks**: pick angular mossy rocks on a sheet (`sharp-rock-*`, `sharp-boulder-*`, `rock-0*`, `rock-large-01-a`), tinted to the palette; avoid smooth round pebbles (`river-rock-large-*`) in numbers, they make round blotches.
+- **Weather** rather than an overlay placed as `terrain` (it would go under objects); snow `cover` 0.6 to 0.7 with `in` on walkable ground, rain `density` 1 to 2, puddles `cover` 0.03.
+- **Readable height**: every height difference that matters in play (you climb it, fall from it, gain the high ground) goes in `elevation`; a 1-cell step barely shows, 2 to 3 cells read well. Do not put the whole map in gentle relief: a few sharp breaks (plateau, pit) and one or two hills.
+- **Grid** (`"grid": true`) only for play on a table without a grid.
 
-## 4. Ce qui rend une carte belle et jouable
+The PNG loads into a virtual tabletop as an image map: 64 or 70 px per cell, the size in cells is `size`.
 
-- **Lisible d'abord** : c'est une carte de jeu vue sur un écran. Le terrain praticable reste clair : `ambient_intensity` 0.9 à 1 en extérieur, même au crépuscule (la teinte froide suffit à dire l'heure) ; la pénombre (0.4 à 0.7) se met en `zones` sur ce qui n'est pas joué (gouffre, eau profonde, fond de grotte), jamais sur tout. Une nuit se dit par la couleur de l'ambiance et des flaques de lumière chaude, pas par une image sombre.
-- **Bords nets** : rive, bord de falaise, limite herbe et roche se dessinent par un chemin `z` -2, une matière bordée ou un terrain à `roughness` > `feather`. Pas de couche translucide à bord flou par-dessus un sol de contraste différent : elle se lit comme un brouillard.
-- **Une couleur par matière, prise à la référence** : herbe, roche, eau teintées à la palette relevée ; pas de vert acide (teinter l'herbe vers l'olive `#6a7a45` et baisser `tint_strength` des couches vives).
-- **Sol et mur de la même famille** (même pack), un fond qui n'est pas un aplat, jamais une zone vide : au moins 1 objet pour 8 cases, désordre par `scatter` (gravats, herbes, cailloux) avec `rot` "random" et `scale` varié.
-- **Les grandes structures pèsent** : tour, rempart, socle ont un bord épais et texturé, des blocs et de la roche moussue à leur pied (semis serré dans un anneau autour), une ombre portée longue (bande `line` sombre à `opacity` 0.55 à 0.7, `feather` 0.6 à 1, dans le sens du soleil, ou `height` sur un objet).
-- **Objets à la bonne taille** : comparer à la référence ; `props` grossit les petits.
-- **Couches** : `z` -2 au sol (feuilles, foin), -1 tapis et sous-bois, 0 meubles et roches, 1 ce qui est posé dessus, 2 lanternes et cadres, 3 cimes des arbres.
-- **Forêt** : arbres peints WFW (`elm-tree-4x4-01-a`, `oak-tree-4x4-01-a`, `maple-tree-4x4-01-a`, `*-tree-large-*` ; les `*-small`, `*-tiny` sont des arbustes d'une case) en deux semis, `tint` d'une liste de verts (`tint_strength` 0.4), `flip`, ombre de cime `{"offset":0.5,"blur":0.35,"opacity":0.65}`. Arbres colorable ronds : des boules toutes pareilles.
-- **Eau** : texture peinte `vNMdoonO/ocean-calm-15x15` teintée à la couleur relevée (`tint_strength` 0.75 à 0.8 pour un bleu nuit, `scale` 0.7), une seconde couche tachetée plus sombre, une bande plus claire et turquoise le long de la rive (forme `line` décalée vers le large, `feather` 0.9), puis le sable par-dessus à bord net (`roughness` 0.5, `grain` 2.5, `feather` 0.15). Pas de surcouche `water-small-waves` : ses traits se lisent comme de la pluie.
-- **Lande, champ** : herbe teintée olive foncé (`#454d2c` à `#4a5a2c`, `tint_strength` 0.55) et taches de terre sombre (`mottle` cover 0.28) ; champ de roche en `stone-base-texture-01-a` clair plus `cracked-stone-01-a` à 0.5 pour les fissures, et rochers `sharp-*` gros (`scale` 1.1 à 2.6) et serrés.
-- **Rochers** : choisir sur planche des rochers anguleux à mousse (`sharp-rock-*`, `sharp-boulder-*`, `rock-0*`, `rock-large-01-a`), teintés à la palette ; éviter les galets ronds lisses (`river-rock-large-*`) en grand nombre, ils font des taches rondes.
-- **Météo** plutôt qu'overlay posé en `terrain` (il passerait sous les objets) ; neige `cover` 0.6 à 0.7 avec `in` sur le praticable, pluie `density` 1 à 2, flaques `cover` 0.03.
-- **Hauteur lisible** : tout dénivelé qui compte pour le jeu (on y grimpe, on en tombe, on y a l'avantage) se déclare en `elevation` ; une marche de 1 case se voit à peine, 2 à 3 cases se lisent bien. Ne pas mettre la carte entière en relief doux : quelques ruptures franches (plateau, fosse) et une ou deux collines.
-- **Quadrillage** (`"grid": true`) seulement si la carte est destinée au jeu sur table.
+## 5. Mistakes already made
 
-Le PNG se charge dans un outil de table virtuelle comme carte en image : 64 ou 70 px par case, la taille en cases est celle de `size`.
+From a batch of campaign maps where the sketch still looked better than the render:
 
-## 5. Erreurs déjà commises (cartes du chapitre 4, 2026-11-28 : le croquis restait plus beau)
+- A dark ambient over the whole map: a muddy image, unreadable ledges. Fixed by the "readable first" rule.
+- Shores and rocky ground as translucent layers with a wide `feather`: a grey fog-like veil instead of a crisp shore.
+- `water-01-a` at its catalogue size: clearly repeated turquoise cells, where the sketch had dark calm water.
+- A tower as a thin ring on the water, a brazier too small (image margins), a barely visible shadow: the sketch's tower had a thick rim, mossy rocks at its foot and a long hard shadow.
+- Smooth round rocks scattered in numbers, objects swapped for others without checking the resemblance, acid green grass.
+- Judging the render alone, without placing it next to the sketch: every defect above showed at the first side-by-side.
 
-- Ambiance sombre sur toute la carte (mine, balises) : image boueuse, corniches illisibles. Corrigé par la règle « lisible d'abord ».
-- Rive et sol rocheux en couches translucides à `feather` large : un voile gris comme du brouillard au lieu d'une rive nette.
-- Eau `water-01-a` à sa taille de catalogue : cellules turquoise répétées bien visibles ; le croquis avait une eau sombre et calme.
-- Tour en anneau mince sur l'eau, braséro trop petit (marges de l'image), ombre portée à peine visible : la tour du croquis avait un rebord épais, des rochers moussus au pied et une ombre longue et franche.
-- Rochers ronds lisses semés en nombre, ruches remplacées par des paniers sans vérifier la ressemblance, herbe vert acide.
-- Rendu jugé seul, sans le poser à côté du croquis : chaque défaut ci-dessus se voyait au premier côte à côte.
+## Traps
 
-## Pièges
-
-- Un objet COLORABLE est dessiné en rouge dans le pack : toujours poser `color` (ou une liste dans un `scatter`). Le pack Skront's Trees est entièrement colorable.
-- Les arbres sont grands (3 à 6 cases) : `density` 0.01 à 0.04, `min_dist` 3 cases ou plus.
-- `sheet` et `search` exigent tous les mots donnés : une planche par mot, pas une liste de mots sans rapport.
-- Une grande carte (50x40 à 70 px) se rend en 40 s : régler les détails sur des `--crop` ou une petite carte d'essai.
+- A COLORABLE object is drawn red in its pack: always set `color` (or a list in a `scatter`). The Skront's Trees pack is entirely colorable.
+- Trees are big (3 to 6 cells): `density` 0.01 to 0.04, `min_dist` 3 cells or more.
+- `sheet` and `search` require every word given: one sheet per word, not a list of unrelated words.
+- A large map (50x40 at 70 px) takes about 40 s to render: tune details with `--crop` or a small test map.

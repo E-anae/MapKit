@@ -6,7 +6,7 @@ nord-est (cime cassée hors de la carte), d'après la carte du livre. Ce script 
 nature (sol, eau, berges, bois de l'arbre, forêt, ambiance de lumière) ; les pièces, murs, portes,
 mobilier et lumières des pièces restent écrits dans les fichiers JSON et ne sont pas touchés.
 
-    python3 maps/loomlurch_nature.py      (depuis la racine de mapkit), puis cli.py render maps/loomlurch_rdc.json
+    python3 maps/loomlurch_nature.py      (depuis la racine du dépôt), puis mapkit render maps/loomlurch_rdc.json
 """
 import json
 import sys
@@ -216,7 +216,7 @@ def strip(spec):
     """Retire la nature d'avant (et celle d'un passage précédent du script) ; les balcons en bois deviennent des pièces."""
     balconies = [t for t in spec.get("terrain", []) if t["texture"] == OLD_TERRAIN_KEEP]
     rooms = spec.get("rooms", [])
-    for rank, terrain in enumerate(balconies):
+    for terrain in balconies:
         rooms.append({"id": f"balcony_{len(rooms)}", "shape": terrain["shape"], "floor": OLD_TERRAIN_KEEP, "tint": terrain.get("tint"),
                       "tint_strength": terrain.get("tint_strength", 0.15), "depth": 0.3, "z": 1})
     spec["rooms"] = rooms

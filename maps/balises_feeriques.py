@@ -6,7 +6,7 @@ sur un îlot rocheux dans l'eau sombre du lac, la troisième sur le rivage. Seul
 Alagarthas va de l'une à l'autre). Plage de sable, roche craquelée au sud, une barque tirée au bord. Longues
 ombres des tours sur l'eau. 1 case = 1,50 m, 70 px par case comme les autres cartes de combat de la campagne.
 
-    python3 maps/balises_feeriques.py   (depuis la racine de mapkit), puis cli.py render maps/balises_feeriques.json
+    python3 maps/balises_feeriques.py   (depuis la racine du dépôt), puis mapkit render maps/balises_feeriques.json
 """
 import json
 import math
@@ -110,7 +110,7 @@ def tower_dressing():
     """Braises ou cendres froides dans chaque bol, mousse et pierres tombées sur le dallage."""
     rnd = random.Random(4)
     objs = []
-    for tid, x, y, lit in TOWERS:
+    for _tid, x, y, lit in TOWERS:
         for k in range(0):
             a, r = math.radians(rnd.uniform(0, 360)), rnd.uniform(0, BOWL_R - 0.6)
             sprite = WFW + ("lava-rock-small-0%d-a" % (1 + k % 7) if lit else "burnt-log-0%d-a" % (1 + k % 2))

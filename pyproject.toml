@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mapkit"
+version = "0.1.0"
+description = "Render top-down battle and exploration maps to PNG from a JSON description and a gallery of textures and objects."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "anton.vella" }]
+requires-python = ">=3.10"
+dependencies = ["pillow>=10", "numpy>=1.24", "shapely>=2.0"]
+keywords = ["battlemap", "dnd", "ttrpg", "map", "procedural", "dungeondraft"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Games/Entertainment :: Role-Playing",
+    "Topic :: Multimedia :: Graphics",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+mapkit = "mapkit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/E-anae/MapKit"
+Issues = "https://github.com/E-anae/MapKit/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# longueur de ligne, zip(strict=) et formatage % : du style, pas des défauts
+ignore = ["E501", "B905", "UP031"]

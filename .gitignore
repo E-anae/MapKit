@@ -5,3 +5,9 @@ __pycache__/
 *.webp
 gallery/
 *:Zone.Identifier
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
