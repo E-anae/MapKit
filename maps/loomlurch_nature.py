@@ -6,7 +6,7 @@ nord-est (cime cassée hors de la carte), d'après la carte du livre. Ce script 
 nature (sol, eau, berges, bois de l'arbre, forêt, ambiance de lumière) ; les pièces, murs, portes,
 mobilier et lumières des pièces restent écrits dans les fichiers JSON et ne sont pas touchés.
 
-    python3 maps/loomlurch_nature.py      (depuis la racine du dépôt), puis mapkit render maps/loomlurch_rdc.json
+    python3 maps/loomlurch_nature.py      (depuis la racine du dépôt), puis python3 cli.py render maps/loomlurch_rdc.json
 """
 import json
 import sys

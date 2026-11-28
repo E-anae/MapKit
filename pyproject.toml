@@ -35,6 +35,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]  # les tests tournent aussi depuis le dépôt, sans installation
 
 [tool.ruff]
 line-length = 160

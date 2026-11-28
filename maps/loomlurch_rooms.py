@@ -19,6 +19,7 @@ from shapely.ops import nearest_points
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "src"))  # mapkit depuis le dépôt, sans installation
 from loomlurch_furniture import LABELS, ROOMS  # noqa: E402
 from loomlurch_layers import apply as layer  # noqa: E402
 from loomlurch_layout import FLOOR, at, tangent  # noqa: E402

@@ -6,7 +6,7 @@ sur un îlot rocheux dans l'eau sombre du lac, la troisième sur le rivage. Seul
 Alagarthas va de l'une à l'autre). Plage de sable, roche craquelée au sud, une barque tirée au bord. Longues
 ombres des tours sur l'eau. 1 case = 1,50 m, 70 px par case comme les autres cartes de combat de la campagne.
 
-    python3 maps/balises_feeriques.py   (depuis la racine du dépôt), puis mapkit render maps/balises_feeriques.json
+    python3 maps/balises_feeriques.py   (depuis la racine du dépôt), puis python3 cli.py render maps/balises_feeriques.json
 """
 import json
 import math

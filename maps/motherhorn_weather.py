@@ -6,7 +6,7 @@ Choix de l'utilisateur (2026-11-28 : « Storm, rain outside ») : orage, pluie s
 les salles couvertes restent au sec ; brume sur la mer de nuages sur les quatre cartes, et seulement elle sous la
 scène. D'après le livre : « L'amphithéâtre et les balcons sont à ciel ouvert », ciel orageux au-dessus de la scène.
 
-    python3 maps/motherhorn_weather.py   (depuis la racine du dépôt), puis mapkit render maps/motherhorn_<carte>.json
+    python3 maps/motherhorn_weather.py   (depuis la racine du dépôt), puis python3 cli.py render maps/motherhorn_<carte>.json
 """
 import json
 from pathlib import Path

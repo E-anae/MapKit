@@ -32,4 +32,6 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q
       - name: CLI smoke test
-        run: mapkit --help
+        run: |
+          mapkit --help
+          python cli.py --help

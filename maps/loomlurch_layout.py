@@ -19,6 +19,7 @@ from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "src"))  # mapkit depuis le dépôt, sans installation
 from loomlurch_tree import SWELLINGS, TRUNK  # noqa: E402
 
 from mapkit.geometry import shape  # noqa: E402

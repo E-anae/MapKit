@@ -1,6 +1,6 @@
 # Guide: making a good-looking map with mapkit
 
-The [README](README.md) describes every key of the map format. This guide is about method: how to use those keys so the result is at least as good as the reference you are working from. Commands run from the repository root, with mapkit installed (`pip install -e .`) and a gallery available (`MAPKIT_GALLERY`).
+The [README](README.md) describes every key of the map format. This guide is about method: how to use those keys so the result is at least as good as the reference you are working from. Commands run from the repository root with a gallery available (`MAPKIT_GALLERY`). They are written `mapkit <command>`; without installing the package, type `python3 cli.py <command>` instead.
 
 Keep a map as a script `maps/<name>.py` that writes `<name>.json` (model: `maps/cromlech_serrebourg.py`), then `mapkit render`. Describe the script in [maps/README.md](maps/README.md).
 

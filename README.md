@@ -23,11 +23,18 @@ What it draws:
 ```bash
 git clone https://github.com/E-anae/MapKit.git mapkit
 cd mapkit
+pip install pillow numpy shapely
+python3 cli.py --help       # runs straight from the checkout, nothing to install
+```
+
+Or install the package to get a `mapkit` command anywhere:
+
+```bash
 pip install -e .            # or: pip install -e ".[dev]" for tests and lint
 mapkit --help
 ```
 
-Python 3.10 or newer. Dependencies: Pillow, numpy, shapely.
+`python3 cli.py <command>` and `mapkit <command>` are the same thing; the map scripts in `maps/` also run from a plain checkout. Python 3.10 or newer. Dependencies: Pillow, numpy, shapely.
 
 ### The gallery
 
@@ -99,7 +106,7 @@ image.convert("RGB").save("forest.png")
 | `mapkit render map.json -o map.png [--ppc] [--crop x,y,w,h] [--grid]` | render; `--crop` is in cells |
 | `mapkit heights map.json -o heights.png [--ppc 32] [--step 1]` | elevation control view: altitude tints, contour lines, cliff faces in magenta, heights, numbered grid |
 
-`python -m mapkit` works too. A text query is accepted in place of an id: it is resolved to the best match and the render prints the id it chose, so you can pin it. An unknown id fails with the closest ids.
+`python3 cli.py` (from a checkout) and `python -m mapkit` (installed) work too. A text query is accepted in place of an id: it is resolved to the best match and the render prints the id it chose, so you can pin it. An unknown id fails with the closest ids.
 
 ## Map format
 
@@ -174,7 +181,7 @@ Each effect takes a settings object, or `false` to switch it off. Use `mapkit he
 ## Development
 
 ```bash
-pip install -e ".[dev]"
+pip install -e ".[dev]"      # or just: pip install pytest ruff (tests find src/ by themselves)
 pytest
 ruff check .
 ```
